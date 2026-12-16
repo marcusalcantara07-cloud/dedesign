@@ -1,0 +1,104 @@
+---
+name: dedesign
+description: "Use when creating or redesigning websites, landing pages, dashboards, or product UIs with a coding agent where the result must avoid a generic AI-generated look (purple/blue gradients, stacked identical cards, flat typography), or when professional visual design, motion, 3D, or real-browser validation is requested."
+---
+
+# dedesign
+
+## Overview
+
+Orquestra 9 projetos open source (4 skills, 3 libs de UI/movimento/3D, 1 canvas e 1 MCP de navegador) numa única ordem de trabalho, para um agente de código produzir site com cara de estúdio profissional, não de template de IA. As skills originais são a fonte da verdade; este arquivo é a cola: pré-requisitos, ordem das fases, regras destiladas de fallback e contrato de entrega.
+
+## When to Use
+
+- Criar/redesenhar landing page, site institucional, dashboard, SaaS, portfólio ou UI de produto.
+- Usuário reclamou de "cara de IA", "plástico", "genérico demais" no resultado.
+- Pedido explícito de design profissional, referência de marca, microinteração, 3D ou validação visual real.
+
+**When NOT to use:** backend puro, scripts, infra; correção pontual de bug sem mudar visual; projeto não-web sem camada visual.
+
+## Mapa dos 9 (detalhes e installs por agente: `REFERENCIAS.md`)
+
+| # | Projeto | Papel | Entra na fase |
+|---|---------|-------|---------------|
+| 1 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) | Paleta, tipografia, layout, diretrizes UX | 1 — antes de codar |
+| 2 | [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) (MIT) | Sistema de design de 134 marcas p/ referência | 2 |
+| 3 | [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) | Vocabulário de design + detector de slop (`npx impeccable detect`) | 3 e 5 |
+| 4 | [Hallmark](https://github.com/Nutlope/hallmark) (MIT) | Skill anti-slop: temas, `sloplint`, audit/redesign | 3 e 5 |
+| 5 | [Open Design](https://github.com/nexu-io/open-design) (Apache-2.0) | Canvas local p/ comparar/iterar versões | 6 (opcional) |
+| 6 | [React Bits](https://github.com/DavidHDev/react-bits) (ver LICENSE) | Componentes animados (WebGL, galerias 3D, microinterações) | 4, só React/Next |
+| 7 | [Motion](https://github.com/motiondivision/motion) (MIT) | Animação com física de mola (ex-Framer Motion) | 4 |
+| 8 | [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT) | 3D interativo em React (Three.js declarativo) | 4, só se 3D fizer sentido |
+| 9 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) (BSD-3) | Agente abre a página, tira screenshot, inspeciona e corrige | 5 |
+
+Pré-requisitos globais (uma vez por máquina): rode `scripts/install.ps1` (Windows) ou `scripts/install.sh` (Linux/macOS) desta skill — instala 1, 3, 4, 7(skill) e 9(cli). Itens 2, 5, 6, 7(lib), 8 são por projeto/referência, nunca globais.
+
+## Fluxo
+
+### 0. Preflight (ler antes de qualquer decisão)
+
+1. Detecte a stack real do projeto (`package.json` etc.): React/Next, Vue, vanilla. Itens 6 e 8 exigem React; item 7 tem pacote Vue (`motion-v`). Stack incompatível → pule a fase, não force migração.
+2. Confira o que já está instalado (`~/.agents/skills/`, `~/.claude/skills/`). Skill ausente → instale (ver mapa) **ou** aplique as regras destiladas da seção "Forma final" e avise o usuário qual caminho seguiu.
+3. Identifique o job da página (vender, reservar, assinar, baixar) e o material real disponível: copy, fotos, números, logo. **Nada de fato, número, depoimento ou dado inventado** — sem material, pergunte uma vez ou use placeholder claramente marcado.
+
+### 1. Fundação visual — ANTES de escrever código
+
+Invoque a skill **ui-ux-pro-max** (se instalada) e produza o bloco `DECISÕES` (template em `assets/brief-design.md`): paleta com tokens semânticos (nada de hex solto no componente), pareamento de fontes (máx. 2 famílias), escala tipográfica, ritmo de espaçamento, estilo, restrições de acessibilidade (contraste 4.5:1).
+
+### 2. Referência de marca (opcional, se o usuário quiser um padrão específico)
+
+Baixe **um** arquivo do Awesome DESIGN.md para a raiz do projeto como `DESIGN.md`:
+
+```
+https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<marca>/DESIGN.md
+```
+
+Adapte tokens à marca do usuário. Referência de linguagem visual ≠ copiar logo, nome ou assets da marca citada.
+
+### 3. Anti-slop — durante a construção
+
+Use o vocabulário do **Impeccable** para dirigir ajustes ("mais respiro", "tensão visual", "hierarquia") e as regras do **Hallmark** como piso. Checklist destilado (vale mesmo sem as skills instaladas):
+
+- Sem gradiente roxo/azul padrão de IA como identidade do hero.
+- Sem eyebrow em caixa-alta espajada repetida acima de todo heading; sem "uma palavra colorida" em todo título.
+- Sem pilha de cards idênticos (ícone+ título + texto) como layout inteiro; vary com assimetria, escala e respiro.
+- Ícones SVG, nunca emoji como ícone. Texto de corpo ≥ 16px efetivos, foco visível, `prefers-reduced-motion` respeitado.
+- Hero ocupa a primeira tela com a promessa + prova + ação principal visíveis; a página termina na ação do job (CTA real e funcional — form que promete envio precisa enviar).
+
+### 4. Construção — movimento e 3D sob demanda
+
+Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer template.
+
+- **Motion** (transições/mola): `npm install motion` → `import { motion } from "motion/react"` (Vue: `motion-v`). Duração 150–300ms, animar transform/opacity, nunca width/height.
+- **React Bits** (só React/Next): 1–2 componentes no hero no máximo. `npx shadcn@latest add @react-bits/<Componente>-TS-TW` ou copie pela aba Code de reactbits.dev. Confira a LICENSE do repo antes de redistribuir componente copiado.
+- **React Three Fiber** (só com justificativa de produto — ex.: produto 3D é o assunto): `npm install three @types/three @react-three/fiber` (v9 = React 19, v8 = React 18). Lazy-load o `<Canvas>`, respeite mobile/reduced-motion e tenha fallback estático.
+
+### 5. Validação visual real — nunca entregue sem ver renderizar
+
+1. Suba o dev server. Conecte o **Chrome DevTools MCP** (config em `REFERENCIAS.md`; alternativa sem MCP: CLI `chrome-devtools` do mesmo pacote).
+2. Screenshot desktop + mobile, inspecione layout/console/performance, corrija desalinhamento e repita até passar.
+3. Rode os detectores: `npx impeccable detect http://localhost:<porta>` (exit code 2 = achados) e, com Hallmark instalado, `sloplint --render` na página. Corrija os achados do piso (contraste, layout mobile, foco) — achados de acabamento, só se houver motivo registrado.
+
+### 6. Comparar versões (opcional)
+
+Com o **Open Design** instalado (`od mcp install <agent-do-seu-harness>`), abra as variantes no canvas local lado a lado e itere a escolhida. Sem ele, compare screenshots antes/depois manualmente.
+
+## Forma Final da Página (contrato positivo)
+
+Uma página deste estúdio **é**: ideia visual única ligada ao produto · hierarquia clara em 3 segundos · tokens de cor/fonte consistentes · movimento que comunica estado · 3D/WebGL só onde é o assunto · screenshot aprovado em desktop e mobile.
+Uma página deste estúdio **não é**: gradiente roxo-azul padrão · cards empilhados iguais · copy inventada ("milhares de clientes felizes" sem fonte) · hero vazio com formulário decorativo.
+
+## Contrato de Entrega
+
+Ao terminar, reporte nestas 4 seções: **DECISÕES** (paleta/fontes/layout/referência) · **BUILD** (libs/componentes escolhidos e porquê) · **VALIDAÇÃO** (screenshots desktop/mobile + resultado dos detectores) · **FALTA** (o que não deu pra instalar/validar e o fallback usado). Nunca declare "pronto" sem a seção VALIDAÇÃO preenchida com evidência real.
+
+## Erros Comuns
+
+| Erro | Correção |
+|------|----------|
+| Instalar os 9 de uma vez e empilhar tudo na página | Instale o global uma vez; por projeto, só o que a fase pede |
+| Forçar R3F/WebGL em página que não é sobre 3D | 3D só com justificativa de produto (fase 4) |
+| Copiar o `DESIGN.md` de uma marca e usar nome/logo dela | Adaptar tokens; referência é linguagem, não identidade |
+| Codar direto e "embelezar" no fim | Fase 1 (DECISÕES) é pré-requisito do código |
+| Entregar sem screenshot | Fase 5 é obrigatória; sem MCP, use a CLI ou screenshot manual |
+| Stack Vue/vanilla receber instrução de React Bits/R3F | Preflight da fase 0 manda pular |

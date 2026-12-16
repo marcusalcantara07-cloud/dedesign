@@ -1,0 +1,52 @@
+---
+# Template no formato do Awesome DESIGN.md — preencha a partir do brief-design.md
+# Copie para a raiz do projeto como DESIGN.md (ou substitua pelo arquivo da marca de referência).
+version: alpha
+name: <Nome do produto> Design
+description: <Uma frase: linguagem visual do produto — material, cores dominantes, tipo da tipografia, clima.>
+
+colors:
+  primary: "#000000"    # cor de ação (CTA)
+  on-primary: "#ffffff" # texto sobre a cor de ação
+  canvas: "#000000"     # fundo da página
+  surface: "#000000"    # cards/painéis
+  hairline: "#000000"   # bordas/divisores
+  ink: "#000000"        # texto principal
+  muted: "#000000"      # texto secundário
+  faint: "#000000"      # texto terciário/metadados
+
+typography:
+  display:
+    fontFamily: <Fonte display>
+    fontSize: 48px
+    fontWeight: 700
+    lineHeight: 1.1
+  heading:
+    fontFamily: <Fonte display>
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 1.25
+  body:
+    fontFamily: <Fonte de texto (máx. 2 famílias no total)>
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.6
+---
+
+# <Nome do produto> — linguagem visual
+
+## Princípios
+- Ideia visual que só este produto pode ter: <material/textura/foto/objeto>
+- A página termina na ação principal: <ação>
+
+## Superfícies e espaçamento
+- Base de espaçamento: múltiplos de <N>px; ritmo entre seções usa <N>px.
+- Cards só quando o conteúdo é discreto e comparável — não como layout padrão.
+
+## Movimento
+- 150–300ms, transform/opacity, mola (Motion) só onde comunica estado.
+- `prefers-reduced-motion`: sem animação decorativa.
+
+## Proibido
+- Gradiente roxo/azul padrão · eyebrow espajada em todo heading · emoji-ícone ·
+  fato/número inventado · hex solto fora dos tokens acima.
