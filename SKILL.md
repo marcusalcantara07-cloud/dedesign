@@ -65,6 +65,35 @@ Use o vocabulário do **Impeccable** para dirigir ajustes ("mais respiro", "tens
 - Ícones SVG, nunca emoji como ícone. Texto de corpo ≥ 16px efetivos, foco visível, `prefers-reduced-motion` respeitado.
 - Hero ocupa a primeira tela com a promessa + prova + ação principal visíveis; a página termina na ação do job (CTA real e funcional — form que promete envio precisa enviar).
 
+### Revisão dos 20 padrões recorrentes
+
+Use esta lista na fundação visual e na revisão do desktop e mobile. Evite adotar estes recursos por hábito. Quando houver uma razão ligada à marca, ao conteúdo ou à função, registre a escolha em DECISÕES. Nunca invente evidências ou estados do sistema.
+
+| # | Padrão a observar | Orientação |
+|---|-------------------|------------|
+| 1 | Setas em todos os botões | Reserve setas para navegação ou continuidade quando ajudarem a entender a ação. |
+| 2 | Pontos entre palavras | Evite sequências decorativas com `·`; use separadores apenas para organizar metadados. |
+| 3 | Etiquetas acima dos títulos | Evite repetir eyebrows. Use quando identificarem uma categoria útil. |
+| 4 | Fundo creme | Escolha o fundo pela identidade e legibilidade. Creme pode funcionar quando houver intenção editorial. |
+| 5 | Palavra em itálico no título | Evite destacar uma palavra em serif itálica por padrão. Priorize a hierarquia do texto. |
+| 6 | Brilhos para indicar IA | Evite usar ✦ como símbolo genérico de IA. Prefira rótulos claros para funções reais. |
+| 7 | Tudo dentro de cards | Use contêineres para agrupar conteúdo relacionado. Evite cards aninhados sem função. |
+| 8 | Roxo em toda a interface | Reserve cor para a identidade e a hierarquia. Evite roxo e gradientes como escolha automática. |
+| 9 | Seções numeradas | Numere etapas quando houver sequência real. Para seções independentes, use títulos descritivos. |
+| 10 | Pontos verdes piscando | Mostre status apenas quando houver informação verificável. Evite piscar como decoração. |
+| 11 | Glow desfocado no hero | Evite luzes sem relação com a composição. Use iluminação quando houver fonte visual coerente. |
+| 12 | Instrument Serif por padrão | Escolha fontes conforme a marca, o conteúdo e a leitura. Instrument Serif é uma opção entre várias. |
+| 13 | Borda esquerda em dicas | Use bordas quando ajudarem a distinguir tipos de aviso. Varie a apresentação conforme a função. |
+| 14 | Três cards com ícone | Evite trios repetidos de ícone, título e texto. Organize o conteúdo conforme sua importância. |
+| 15 | Pills acima do título | Evite selos como “Novo” ou “v2.0” sem informação relevante e atual. |
+| 16 | Repetição da palavra “real” | Troque afirmações vagas por descrições específicas e verificáveis. |
+| 17 | Estatísticas inventadas | Nunca invente métricas, depoimentos ou clientes. Cite a fonte e o período dos dados ou omita a afirmação. |
+| 18 | Frases de duas palavras | Evite slogans fragmentados em série. Escreva frases naturais e específicas para o público. |
+| 19 | Fade ao rolar | Use animação quando comunicar algo. Mantenha o conteúdo acessível sem animação e respeite `prefers-reduced-motion`. |
+| 20 | Dithering e grão | Use textura quando fizer parte da direção visual. Preserve contraste, nitidez e desempenho. |
+
+Na revisão, procure repetições na página inteira e no texto. Corrija escolhas automáticas, preserve padrões justificados e confira o resultado nas capturas. Registre em VALIDAÇÃO os padrões encontrados e as correções relevantes. Dados inventados devem sempre ser removidos ou substituídos por dados comprovados.
+
 ### 4. Construção — movimento e 3D sob demanda
 
 Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer template.
