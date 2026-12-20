@@ -94,6 +94,13 @@ Use esta lista na fundação visual e na revisão do desktop e mobile. Evite ado
 
 Na revisão, procure repetições na página inteira e no texto. Corrija escolhas automáticas, preserve padrões justificados e confira o resultado nas capturas. Registre em VALIDAÇÃO os padrões encontrados e as correções relevantes. Dados inventados devem sempre ser removidos ou substituídos por dados comprovados.
 
+### Regras adicionais de acabamento
+
+- Evite gradientes roxos e sombras exageradas. Use sombras com intensidade coerente com a elevação dos elementos.
+- Substitua emojis usados como ícones de interface por ícones Lucide de 16 px como referência. Ajuste o tamanho à função e dê nome acessível aos controles.
+- Use no máximo duas famílias tipográficas por card, de preferência compartilhadas com o restante da interface.
+- Priorize uma única ação primária com botão preenchido por tela. Apresente ações secundárias como links ou botões de contorno quando fizer sentido. Em fluxos com ações independentes, preserve a hierarquia de cada contexto.
+
 ### 4. Construção — movimento e 3D sob demanda
 
 Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer template.
