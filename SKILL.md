@@ -43,7 +43,7 @@ Pré-requisitos globais (uma vez por máquina): rode `scripts/install.ps1` (Wind
 
 ### 1. Fundação visual — ANTES de escrever código
 
-Invoque a skill **ui-ux-pro-max** (se instalada) e produza o bloco `DECISÕES` (template em `assets/brief-design.md`): paleta com tokens semânticos (nada de hex solto no componente), pareamento de fontes (máx. 2 famílias), escala tipográfica, ritmo de espaçamento, estilo, restrições de acessibilidade (contraste 4.5:1).
+Invoque a skill **ui-ux-pro-max** (se instalada) e produza o bloco `DECISÕES` (template em `assets/brief-design.md`): paleta com tokens semânticos em **OKLCH** (nada de hex solto no componente; brilho percebido uniforme), pareamento de fontes (máx. 2 famílias), escala tipográfica, ritmo de espaçamento, estilo, restrições de acessibilidade (contraste 4.5:1).
 
 ### 2. Referência de marca (opcional, se o usuário quiser um padrão específico)
 
@@ -65,7 +65,7 @@ Use o vocabulário do **Impeccable** para dirigir ajustes ("mais respiro", "tens
 - Ícones SVG, nunca emoji como ícone. Texto de corpo ≥ 16px efetivos, foco visível, `prefers-reduced-motion` respeitado.
 - Hero ocupa a primeira tela com a promessa + prova + ação principal visíveis; a página termina na ação do job (CTA real e funcional — form que promete envio precisa enviar).
 
-### Revisão dos 20 padrões recorrentes
+### Revisão dos 22 padrões recorrentes
 
 Use esta lista na fundação visual e na revisão do desktop e mobile. Evite adotar estes recursos por hábito. Quando houver uma razão ligada à marca, ao conteúdo ou à função, registre a escolha em DECISÕES. Nunca invente evidências ou estados do sistema.
 
@@ -91,6 +91,8 @@ Use esta lista na fundação visual e na revisão do desktop e mobile. Evite ado
 | 18 | Frases de duas palavras | Evite slogans fragmentados em série. Escreva frases naturais e específicas para o público. |
 | 19 | Fade ao rolar | Use animação quando comunicar algo. Mantenha o conteúdo acessível sem animação e respeite `prefers-reduced-motion`. |
 | 20 | Dithering e grão | Use textura quando fizer parte da direção visual. Preserve contraste, nitidez e desempenho. |
+| 21 | Travessões (`—`) em excesso | Evite usar travessão como cacoete em toda frase. Prefira pontuação direta (vírgula, ponto ou dois-pontos). |
+| 22 | Botões pill por padrão | Evite `rounded-full` em todo botão por hábito. Siga o raio do sistema e reserve pill para badges/tags ou quando a marca pedir. |
 
 Na revisão, procure repetições na página inteira e no texto. Corrija escolhas automáticas, preserve padrões justificados e confira o resultado nas capturas. Registre em VALIDAÇÃO os padrões encontrados e as correções relevantes. Dados inventados devem sempre ser removidos ou substituídos por dados comprovados.
 
@@ -100,6 +102,18 @@ Na revisão, procure repetições na página inteira e no texto. Corrija escolha
 - Substitua emojis usados como ícones de interface por ícones Lucide de 16 px como referência. Ajuste o tamanho à função e dê nome acessível aos controles.
 - Use no máximo duas famílias tipográficas por card, de preferência compartilhadas com o restante da interface.
 - Priorize uma única ação primária com botão preenchido por tela. Apresente ações secundárias como links ou botões de contorno quando fizer sentido. Em fluxos com ações independentes, preserve a hierarquia de cada contexto.
+
+### Acabamento técnico (CSS)
+
+- **Raio concêntrico:** em contêineres arredondados aninhados, calcule o raio interno como `border-radius: max(0px, calc(var(--raio-externo) - var(--padding)))` para evitar cantos tortos ou valores negativos.
+- **Bordas com transparência:** prefira `1px solid rgb(0 0 0 / 0.1)` no tema claro e `1px solid rgb(255 255 255 / 0.1)` no escuro em vez de cinza hex sólido, para misturar bem com qualquer superfície.
+- **Paleta e gradientes em OKLCH:** prefira tokens `oklch(L C H)` para brilho percebido uniforme e `linear-gradient(in oklch ...)` quando usar gradiente, evitando o meio acinzentado.
+- **Traço do ícone proporcional ao texto:** ajuste `stroke-width` dos ícones ao peso e tamanho da fonte ao lado (sem fixar um único valor para a página toda).
+- **Máscara com fade em carrosséis/listas horizontais:** aplique `mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent)` para não cortar seco nas bordas.
+- **Profundidade no dark mode por elevação de superfície:** crie hierarquia com degraus de luminosidade (fundo < card < menu/popover) em vez de depender de `box-shadow`.
+- **Altura de viewport no mobile:** use `100dvh` em vez de `100vh` em seções de tela cheia para não esconder botões sob a barra do navegador.
+- **Blur na troca de ícone (opcional, sutil):** uma transição rápida com `filter: blur(...)` → `blur(0)` pode suavizar trocas de estado, mas não é obrigatória — é mais pesada para renderizar que `transform`/`opacity` e exige respeito a `prefers-reduced-motion`.
+- **`mix-blend-mode: multiply` (uso restrito):** só em fundo claro com foto de produto em fundo branco puro; quebra no dark mode e pode deixar áreas brancas do produto transparentes.
 
 ### 4. Construção — movimento e 3D sob demanda
 
@@ -114,6 +128,7 @@ Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer 
 1. Suba o dev server. Conecte o **Chrome DevTools MCP** (config em `REFERENCIAS.md`; alternativa sem MCP: CLI `chrome-devtools` do mesmo pacote).
 2. Screenshot desktop + mobile, inspecione layout/console/performance, corrija desalinhamento e repita até passar.
 3. Rode os detectores: `npx impeccable detect http://localhost:<porta>` (exit code 2 = achados) e, com Hallmark instalado, `sloplint --render` na página. Corrija os achados do piso (contraste, layout mobile, foco) — achados de acabamento, só se houver motivo registrado.
+4. **Checklist mínimo de publicação:** favicon configurado; marca d'água da plataforma removida (quando aplicável); páginas de **Política de Privacidade** e **Termos e Condições** presentes quando houver coleta de dados, conta ou venda; domínio personalizado conectado no deploy final.
 
 ### 6. Comparar versões (opcional)
 
