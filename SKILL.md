@@ -102,6 +102,8 @@ Na revisão, procure repetições na página inteira e no texto. Corrija escolha
 - Substitua emojis usados como ícones de interface por ícones Lucide de 16 px como referência. Ajuste o tamanho à função e dê nome acessível aos controles.
 - Use no máximo duas famílias tipográficas por card, de preferência compartilhadas com o restante da interface.
 - Priorize uma única ação primária com botão preenchido por tela. Apresente ações secundárias como links ou botões de contorno quando fizer sentido. Em fluxos com ações independentes, preserve a hierarquia de cada contexto.
+- **Lei de Fitts:** mantenha a ação principal com área de clique generosa e fácil de alcançar (sobretudo no mobile), em vez de botões pequenos ou afastados do fluxo.
+- **Lei de Hick:** reduza as opções visíveis ao essencial em menus e telas de decisão; menos escolhas simultâneas aceleram a ação.
 
 ### Acabamento técnico (CSS)
 
@@ -122,6 +124,15 @@ Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer 
 - **Motion** (transições/mola): `npm install motion` → `import { motion } from "motion/react"` (Vue: `motion-v`). Duração 150–300ms, animar transform/opacity, nunca width/height.
 - **React Bits** (só React/Next): 1–2 componentes no hero no máximo. `npx shadcn@latest add @react-bits/<Componente>-TS-TW` ou copie pela aba Code de reactbits.dev. Confira a LICENSE do repo antes de redistribuir componente copiado.
 - **React Three Fiber** (só com justificativa de produto — ex.: produto 3D é o assunto): `npm install three @types/three @react-three/fiber` (v9 = React 19, v8 = React 18). Lazy-load o `<Canvas>`, respeite mobile/reduced-motion e tenha fallback estático.
+
+#### Interação e resposta
+
+- **Resposta imediata (< 400 ms):** todo clique deve gerar retorno visual rápido (estado ativo, atualização otimista ou loading imediato); atrasos acima disso quebram a sensação de fluidez.
+- **Confirmação visual de estado:** ao concluir uma ação (ex.: Salvar → Salvo), confirme com ícone, cor ou micro-pulso sutil além de trocar o texto.
+- **Continuidade espacial:** quando um card abrir em tela ou modal, prefira transição contínua (ex.: `layout` no Motion) para o olho acompanhar a origem.
+- **Modal com foco isolado:** ao abrir um modal, escureça (e, se couber, recue levemente) o fundo para concentrar a atenção.
+- **Uso frequente sem animação:** menus, abas e atalhos repetidos o tempo todo devem abrir instantaneamente, sem transições que atrasam o usuário.
+- **Revelar com máscara (`clip-path`):** para imagens ou seções de destaque, considere uma abertura leve via `clip-path` em vez de repetir *fade* genérico ao rolar.
 
 ### 5. Validação visual real — nunca entregue sem ver renderizar
 
