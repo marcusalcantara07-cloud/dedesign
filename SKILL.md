@@ -116,6 +116,7 @@ Na revisão, procure repetições na página inteira e no texto. Corrija escolha
 - **Altura de viewport no mobile:** use `100dvh` em vez de `100vh` em seções de tela cheia para não esconder botões sob a barra do navegador.
 - **Blur na troca de ícone (opcional, sutil):** uma transição rápida com `filter: blur(...)` → `blur(0)` pode suavizar trocas de estado, mas não é obrigatória — é mais pesada para renderizar que `transform`/`opacity` e exige respeito a `prefers-reduced-motion`.
 - **`mix-blend-mode: multiply` (uso restrito):** só em fundo claro com foto de produto em fundo branco puro; quebra no dark mode e pode deixar áreas brancas do produto transparentes.
+- **Imagens leves e carregamento correto:** prefira WebP ou AVIF em vez de PNG pesado e use `loading="lazy"` nas imagens fora da primeira tela. **Nunca** aplique lazy load na imagem principal do hero (LCP).
 
 ### 4. Construção — movimento e 3D sob demanda
 
@@ -128,6 +129,7 @@ Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer 
 #### Interação e resposta
 
 - **Resposta imediata (< 400 ms):** todo clique deve gerar retorno visual rápido (estado ativo, atualização otimista ou loading imediato); atrasos acima disso quebram a sensação de fluidez.
+- **Skeleton loading screens:** em carregamentos visíveis, prefira esqueletos com a forma real do conteúdo em vez de spinner genérico de "carregando...", reduzindo *layout shift* e mantendo a página com cara de produto acabado.
 - **Confirmação visual de estado:** ao concluir uma ação (ex.: Salvar → Salvo), confirme com ícone, cor ou micro-pulso sutil além de trocar o texto.
 - **Continuidade espacial:** quando um card abrir em tela ou modal, prefira transição contínua (ex.: `layout` no Motion) para o olho acompanhar a origem.
 - **Modal com foco isolado:** ao abrir um modal, escureça (e, se couber, recue levemente) o fundo para concentrar a atenção.
