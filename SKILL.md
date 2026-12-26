@@ -57,7 +57,7 @@ Adapte tokens à marca do usuário. Referência de linguagem visual ≠ copiar l
 
 ### 3. Anti-slop — durante a construção
 
-Use o vocabulário do **Impeccable** para dirigir ajustes ("mais respiro", "tensão visual", "hierarquia") e as regras do **Hallmark** como piso. Checklist destilado (vale mesmo sem as skills instaladas):
+Use o vocabulário do **Impeccable** para dirigir ajustes ("mais respiro", "tensão visual", "hierarquia") e as regras do **Hallmark** como piso. Como complemento opcional, use [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT): `taste-skill` para direção de arte/referências e `taste-copywriting` para copy sem clichês de IA. Checklist destilado (vale mesmo sem as skills instaladas):
 
 - Sem gradiente roxo/azul padrão de IA como identidade do hero.
 - Sem eyebrow em caixa-alta espajada repetida acima de todo heading; sem "uma palavra colorida" em todo título.
@@ -136,6 +136,7 @@ Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer 
 - **Modal com foco isolado:** ao abrir um modal, escureça (e, se couber, recue levemente) o fundo para concentrar a atenção.
 - **Uso frequente sem animação:** menus, abas e atalhos repetidos o tempo todo devem abrir instantaneamente, sem transições que atrasam o usuário.
 - **Revelar com máscara (`clip-path`):** para imagens ou seções de destaque, considere uma abertura leve via `clip-path` em vez de repetir *fade* genérico ao rolar.
+- **Skills complementares de motion e acabamento (opcional):** [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT). Use sob demanda — sem instalar todas — em especial `emil-design-eng`, `review-animations`, `improve-animations`, `remove-animations`, `animation-performance`, `fix-layout-shift` e `break-ui`.
 
 ### 5. Validação visual real — nunca entregue sem ver renderizar
 
