@@ -124,6 +124,7 @@ Escolha o mínimo que serve à página; acumular libs é outro jeito de parecer 
 
 - **Motion** (transições/mola): `npm install motion` → `import { motion } from "motion/react"` (Vue: `motion-v`). Duração 150–300ms, animar transform/opacity, nunca width/height.
 - **React Bits** (só React/Next): 1–2 componentes no hero no máximo. `npx shadcn@latest add @react-bits/<Componente>-TS-TW` ou copie pela aba Code de reactbits.dev. Confira a LICENSE do repo antes de redistribuir componente copiado.
+- **Cue (opcional, complemento ao React Bits):** [madewithcue/cuedesign](https://github.com/madewithcue/cuedesign) (MIT, 75+ componentes de arquivo único em React 18/19 + TS; alguns em HTML/CSS/JS). Útil para UI de produto polida — cada pasta traz um `PROMPT.md` para adaptar à stack. Mantenha o limite de 1–2 componentes, passe `backdrop={false}` ao embutir no app e substitua as fotos de demo (imagens de terceiros não entram no MIT).
 - **React Three Fiber** (só com justificativa de produto — ex.: produto 3D é o assunto): `npm install three @types/three @react-three/fiber` (v9 = React 19, v8 = React 18). Lazy-load o `<Canvas>`, respeite mobile/reduced-motion e tenha fallback estático.
 
 #### Interação e resposta
